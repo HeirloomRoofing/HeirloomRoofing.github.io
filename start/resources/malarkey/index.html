@@ -24,7 +24,7 @@
   .masthead { background:#0161A8; text-align:center; padding:max(18px,env(safe-area-inset-top)) 18px 18px; }
   .card { flex:1 0 auto; background:#f0f6fb; padding:22px 16px 28px; }
   h1 { color:#0161A8; font-size:clamp(26px,7vw,36px); font-weight:700; margin:0 0 16px; text-align:center; }
-  .tabs { display:flex; gap:10px; justify-content:center; margin:0 auto 22px; max-width:760px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:0 auto 22px; max-width:760px; }
   .tabs button { flex:1; max-width:280px; background:#fff; color:#0161A8; border:1.5px solid #0161A8; border-radius:14px; font-family:inherit; font-size:clamp(16px,4.4vw,20px); font-weight:700; padding:12px 10px; cursor:pointer; }
   .tabs button { position:relative; padding-right:30px; }
   .tabs button::after { content:'\203A'; position:absolute; right:14px; top:50%; transform:translateY(-50%); font-weight:400; opacity:.45; }
@@ -59,6 +59,17 @@
   a.pg-link::after { content:'\203A'; position:absolute; right:10px; bottom:14px; width:28px; height:28px; line-height:28px; text-align:center; background:#0161A8; color:#fff; border-radius:50%; font-size:19px; font-weight:700; opacity:.92; box-shadow:0 2px 6px rgba(0,0,0,.3); }
   a.sendpdf::after { content:' \203A'; font-weight:400; opacity:.6; }
 
+
+  .pair { padding:2px 12px 12px; }
+  .pair-vis { position:relative; height:46px; border-radius:9px; border:1.5px solid #0161A8; background-size:cover; background-position:center; overflow:hidden; }
+  .pair-strip { position:absolute; left:0; right:0; bottom:0; height:13px; box-shadow:inset 0 2px 2px rgba(255,255,255,.35), inset 0 -2px 3px rgba(0,0,0,.35); }
+  .pair-row { display:flex; align-items:center; gap:8px; margin-top:9px; }
+  .pair-name { color:#0161A8; font-size:16px; font-weight:700; }
+  .pair-best { margin-left:auto; background:#0161A8; color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; border-radius:999px; padding:3px 10px; }
+  .pair-alt { display:flex; align-items:center; gap:6px; color:#4a7ba6; font-size:13.5px; font-weight:500; margin-top:6px; }
+  .dot { flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:1.5px solid #0161A8; }
+  .dot.sm { width:13px; height:13px; border-width:1px; }
+  .galcap { color:#4a7ba6; font-size:13.5px; font-weight:500; text-align:center; padding:8px 10px 10px; }
   .lb { position:fixed; inset:0; z-index:70; display:none; background:rgba(4,20,36,.96); overflow:hidden; touch-action:none; }
   .lb.open { display:block; }
   .lb img { position:absolute; left:50%; top:50%; max-width:100vw; max-height:100vh; transform:translate(-50%,-50%); user-select:none; -webkit-user-select:none; -webkit-user-drag:none; touch-action:none; }
@@ -73,6 +84,8 @@
 <h1>Malarkey</h1>
 <div class="tabs" role="tablist">
 <button id="tab-colors" class="active" role="tab" aria-selected="true" aria-controls="pane-colors" onclick="showTab('colors')">Malarkey Colors</button>
+<button id="tab-combos" role="tab" aria-selected="false" aria-controls="pane-combos" onclick="showTab('combos')">Shingle + Drip Edge</button>
+<button id="tab-gallery" role="tab" aria-selected="false" aria-controls="pane-gallery" onclick="showTab('gallery')">Photo Gallery</button>
 <button id="tab-specs" role="tab" aria-selected="false" aria-controls="pane-specs" onclick="showTab('specs')">Malarkey Shingle Specifications</button>
 </div>
 <div id="pane-colors" class="pane active" role="tabpanel" aria-labelledby="tab-colors">
@@ -125,6 +138,564 @@
 <p class="note">Malarkey Highlander colors for our area. Photos don't show true color - view a physical sample before choosing.</p>
 <a class="sendpdf" href="/start/resources/malarkey/Malarkey-Highlander-Colors.pdf" download="Malarkey-Highlander-Colors.pdf" target="_blank" rel="noopener" onclick="return sharePDF(event,this)" aria-label="Send the Highlander colors PDF">Send PDF</a>
 </div>
+<div id="pane-combos" class="pane" role="tabpanel" aria-labelledby="tab-combos">
+<h2>Shingle + Drip Edge Combos</h2>
+<p class="note" style="margin-top:0">The drip edge is the metal trim along the roof's edge. Match it to your shingle for a clean, finished look, or to your home's trim. Our most popular pairings are below - pick your shingle, then your drip edge.</p>
+<div class="grid" style="margin-top:18px">
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/antique-brown-house.jpg"><img src="/start/resources/malarkey/img/colors/antique-brown-house.jpg" alt="House with shingles in Antique Brown" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/antique-brown-swatch.jpg"><img src="/start/resources/malarkey/img/colors/antique-brown-swatch.jpg" alt="Close-up of Antique Brown shingle" loading="lazy"></a><span class="swname">Antique Brown</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/antique-brown-swatch.jpg')"><span class="pair-strip" style="background:#5a3a28"></span></div>
+<div class="pair-row"><span class="dot" style="background:#5a3a28"></span><span class="pair-name">Brown drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#6e5238"></span> Bronze</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/black-oak-house.jpg"><img src="/start/resources/malarkey/img/colors/black-oak-house.jpg" alt="House with shingles in Black Oak" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/black-oak-swatch.jpg"><img src="/start/resources/malarkey/img/colors/black-oak-swatch.jpg" alt="Close-up of Black Oak shingle" loading="lazy"></a><span class="swname">Black Oak</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/black-oak-swatch.jpg')"><span class="pair-strip" style="background:#202124"></span></div>
+<div class="pair-row"><span class="dot" style="background:#202124"></span><span class="pair-name">Black drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#43474d"></span> Charcoal</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/golden-amber-house.jpg"><img src="/start/resources/malarkey/img/colors/golden-amber-house.jpg" alt="House with shingles in Golden Amber" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/golden-amber-swatch.jpg"><img src="/start/resources/malarkey/img/colors/golden-amber-swatch.jpg" alt="Close-up of Golden Amber shingle" loading="lazy"></a><span class="swname">Golden Amber</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/golden-amber-swatch.jpg')"><span class="pair-strip" style="background:#d8c6a5"></span></div>
+<div class="pair-row"><span class="dot" style="background:#d8c6a5"></span><span class="pair-name">Almond drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#5a3a28"></span> Brown</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/heather-house.jpg"><img src="/start/resources/malarkey/img/colors/heather-house.jpg" alt="House with shingles in Heather" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/heather-swatch.jpg"><img src="/start/resources/malarkey/img/colors/heather-swatch.jpg" alt="Close-up of Heather shingle" loading="lazy"></a><span class="swname">Heather</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/heather-swatch.jpg')"><span class="pair-strip" style="background:#8b9096"></span></div>
+<div class="pair-row"><span class="dot" style="background:#8b9096"></span><span class="pair-name">Gray drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#5a3a28"></span> Brown</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/ivory-mist-house.jpg"><img src="/start/resources/malarkey/img/colors/ivory-mist-house.jpg" alt="House with shingles in Ivory Mist" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/ivory-mist-swatch.jpg"><img src="/start/resources/malarkey/img/colors/ivory-mist-swatch.jpg" alt="Close-up of Ivory Mist shingle" loading="lazy"></a><span class="swname">Ivory Mist</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/ivory-mist-swatch.jpg')"><span class="pair-strip" style="background:#f2f2ef"></span></div>
+<div class="pair-row"><span class="dot" style="background:#f2f2ef"></span><span class="pair-name">White drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#d8c6a5"></span> Almond</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/midnight-black-house.jpg"><img src="/start/resources/malarkey/img/colors/midnight-black-house.jpg" alt="House with shingles in Midnight Black" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/midnight-black-swatch.jpg"><img src="/start/resources/malarkey/img/colors/midnight-black-swatch.jpg" alt="Close-up of Midnight Black shingle" loading="lazy"></a><span class="swname">Midnight Black</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/midnight-black-swatch.jpg')"><span class="pair-strip" style="background:#202124"></span></div>
+<div class="pair-row"><span class="dot" style="background:#202124"></span><span class="pair-name">Black drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#43474d"></span> Charcoal</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/natural-wood-house.jpg"><img src="/start/resources/malarkey/img/colors/natural-wood-house.jpg" alt="House with shingles in Natural Wood" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/natural-wood-swatch.jpg"><img src="/start/resources/malarkey/img/colors/natural-wood-swatch.jpg" alt="Close-up of Natural Wood shingle" loading="lazy"></a><span class="swname">Natural Wood</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/natural-wood-swatch.jpg')"><span class="pair-strip" style="background:#5a3a28"></span></div>
+<div class="pair-row"><span class="dot" style="background:#5a3a28"></span><span class="pair-name">Brown drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#202124"></span> Black</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/sienna-blend-house.jpg"><img src="/start/resources/malarkey/img/colors/sienna-blend-house.jpg" alt="House with shingles in Sienna Blend" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/sienna-blend-swatch.jpg"><img src="/start/resources/malarkey/img/colors/sienna-blend-swatch.jpg" alt="Close-up of Sienna Blend shingle" loading="lazy"></a><span class="swname">Sienna Blend</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/sienna-blend-swatch.jpg')"><span class="pair-strip" style="background:#6e5238"></span></div>
+<div class="pair-row"><span class="dot" style="background:#6e5238"></span><span class="pair-name">Bronze drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#5a3a28"></span> Brown</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/silverwood-house.jpg"><img src="/start/resources/malarkey/img/colors/silverwood-house.jpg" alt="House with shingles in Silverwood" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/silverwood-swatch.jpg"><img src="/start/resources/malarkey/img/colors/silverwood-swatch.jpg" alt="Close-up of Silverwood shingle" loading="lazy"></a><span class="swname">Silverwood</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/silverwood-swatch.jpg')"><span class="pair-strip" style="background:#8b9096"></span></div>
+<div class="pair-row"><span class="dot" style="background:#8b9096"></span><span class="pair-name">Gray drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#43474d"></span> Charcoal</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/storm-grey-house.jpg"><img src="/start/resources/malarkey/img/colors/storm-grey-house.jpg" alt="House with shingles in Storm Grey" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/storm-grey-swatch.jpg"><img src="/start/resources/malarkey/img/colors/storm-grey-swatch.jpg" alt="Close-up of Storm Grey shingle" loading="lazy"></a><span class="swname">Storm Grey</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/storm-grey-swatch.jpg')"><span class="pair-strip" style="background:#43474d"></span></div>
+<div class="pair-row"><span class="dot" style="background:#43474d"></span><span class="pair-name">Charcoal drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#202124"></span> Black</div>
+</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/colors/weathered-wood-house.jpg"><img src="/start/resources/malarkey/img/colors/weathered-wood-house.jpg" alt="House with shingles in Weathered Wood" loading="lazy"></a>
+<div class="swrow"><a class="swthumb" href="/start/resources/malarkey/img/colors/weathered-wood-swatch.jpg"><img src="/start/resources/malarkey/img/colors/weathered-wood-swatch.jpg" alt="Close-up of Weathered Wood shingle" loading="lazy"></a><span class="swname">Weathered Wood</span></div>
+<div class="pair">
+<div class="pair-vis" style="background-image:url('/start/resources/malarkey/img/colors/weathered-wood-swatch.jpg')"><span class="pair-strip" style="background:#5a3a28"></span></div>
+<div class="pair-row"><span class="dot" style="background:#5a3a28"></span><span class="pair-name">Brown drip edge</span><span class="pair-best">Best match</span></div>
+<div class="pair-alt">Also works: <span class="dot sm" style="background:#d8c6a5"></span> Almond</div>
+</div>
+</div>
+</div>
+<p class="note">Photos don't show true color - view a physical sample of both the shingle and the drip edge before choosing.</p>
+</div>
+<div id="pane-gallery" class="pane" role="tabpanel" aria-labelledby="tab-gallery">
+<h2>Malarkey Roof Photo Gallery</h2>
+<p class="note" style="margin-top:0">Real homes in Malarkey shingles. Tap any photo to zoom in.</p>
+<div class="grid" style="margin-top:18px">
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g001.jpg"><img src="/start/resources/malarkey/img/gallery/g001.jpg" alt="Designer Shingles in Storm Grey - Salem, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Storm Grey - Salem, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g002.jpg"><img src="/start/resources/malarkey/img/gallery/g002.jpg" alt="Architectural Shingles in Midnight Black - Denver, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Denver, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g003.jpg"><img src="/start/resources/malarkey/img/gallery/g003.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g004.jpg"><img src="/start/resources/malarkey/img/gallery/g004.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g005.jpg"><img src="/start/resources/malarkey/img/gallery/g005.jpg" alt="Architectural Shingles in Midnight Black - Kiowa, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Kiowa, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g006.jpg"><img src="/start/resources/malarkey/img/gallery/g006.jpg" alt="Architectural Shingles in Midnight Black - Portland, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Portland, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g007.jpg"><img src="/start/resources/malarkey/img/gallery/g007.jpg" alt="Architectural Shingles in Heather - Lebanon, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Heather - Lebanon, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g008.jpg"><img src="/start/resources/malarkey/img/gallery/g008.jpg" alt="Low-Slope Commercial Roofing" loading="lazy"></a>
+<div class="galcap">Low-Slope Commercial Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g009.jpg"><img src="/start/resources/malarkey/img/gallery/g009.jpg" alt="Architectural Shingles in Natural Wood" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g010.jpg"><img src="/start/resources/malarkey/img/gallery/g010.jpg" alt="Low-Slope Commercial Roofing" loading="lazy"></a>
+<div class="galcap">Low-Slope Commercial Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g011.jpg"><img src="/start/resources/malarkey/img/gallery/g011.jpg" alt="Architectural Shingles in Storm Grey - Bozeman, Montana" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Storm Grey - Bozeman, Montana</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g012.jpg"><img src="/start/resources/malarkey/img/gallery/g012.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g013.jpg"><img src="/start/resources/malarkey/img/gallery/g013.jpg" alt="Architectural Shingles in Black Oak - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g014.jpg"><img src="/start/resources/malarkey/img/gallery/g014.jpg" alt="Designer Shingles in Storm Grey" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Storm Grey</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g015.jpg"><img src="/start/resources/malarkey/img/gallery/g015.jpg" alt="Architectural Shingles in Natural Wood" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g016.jpg"><img src="/start/resources/malarkey/img/gallery/g016.jpg" alt="Architectural Shingles in Antique Brown" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Antique Brown</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g017.jpg"><img src="/start/resources/malarkey/img/gallery/g017.jpg" alt="Architectural Shingles in Silverwood - Long Beach, California" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - Long Beach, California</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g018.jpg"><img src="/start/resources/malarkey/img/gallery/g018.jpg" alt="Designer Shingles in Midnight Black - Portland, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Portland, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g019.jpg"><img src="/start/resources/malarkey/img/gallery/g019.jpg" alt="Architectural Shingles in Natural Wood - Leawood, Kansas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Leawood, Kansas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g020.jpg"><img src="/start/resources/malarkey/img/gallery/g020.jpg" alt="Designer Shingles in Midnight Black - Iowa City, Iowa" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Iowa City, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g021.jpg"><img src="/start/resources/malarkey/img/gallery/g021.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g022.jpg"><img src="/start/resources/malarkey/img/gallery/g022.jpg" alt="Architectural Shingles in Black Oak - Marion, Iowa" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Marion, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g023.jpg"><img src="/start/resources/malarkey/img/gallery/g023.jpg" alt="Architectural Shingles in Silverwood - California" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - California</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g024.jpg"><img src="/start/resources/malarkey/img/gallery/g024.jpg" alt="Architectural Shingles in Natural Wood" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g025.jpg"><img src="/start/resources/malarkey/img/gallery/g025.jpg" alt="Architectural Shingles in Midnight Black" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g026.jpg"><img src="/start/resources/malarkey/img/gallery/g026.jpg" alt="Architectural Shingles in Weathered Wood - Edmond, Oklahoma" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Edmond, Oklahoma</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g027.jpg"><img src="/start/resources/malarkey/img/gallery/g027.jpg" alt="Designer Shingles in Midnight Black - West Linn, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - West Linn, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g028.jpg"><img src="/start/resources/malarkey/img/gallery/g028.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g029.jpg"><img src="/start/resources/malarkey/img/gallery/g029.jpg" alt="Architectural Shingles in Heather - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Heather - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g030.jpg"><img src="/start/resources/malarkey/img/gallery/g030.jpg" alt="Architectural Shingles in Black Oak - Keizer, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Keizer, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g031.jpg"><img src="/start/resources/malarkey/img/gallery/g031.jpg" alt="Architectural Shingles in Heather - Grandbury, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Heather - Grandbury, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g032.jpg"><img src="/start/resources/malarkey/img/gallery/g032.jpg" alt="Designer Shingles in Midnight Black - Littleton, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Littleton, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g033.jpg"><img src="/start/resources/malarkey/img/gallery/g033.jpg" alt="Architectural Shingles in Black Oak - Santa Maria, California" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Santa Maria, California</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g034.jpg"><img src="/start/resources/malarkey/img/gallery/g034.jpg" alt="Architectural Shingles in Natural Wood - Lucas, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Lucas, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g035.jpg"><img src="/start/resources/malarkey/img/gallery/g035.jpg" alt="Architectural Shingles in Black Oak - Marion, Iowa" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Marion, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g036.jpg"><img src="/start/resources/malarkey/img/gallery/g036.jpg" alt="Low-Slope Commercial Roofing" loading="lazy"></a>
+<div class="galcap">Low-Slope Commercial Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g037.jpg"><img src="/start/resources/malarkey/img/gallery/g037.jpg" alt="Architectural Shingles in Sienna Blend - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Sienna Blend - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g038.jpg"><img src="/start/resources/malarkey/img/gallery/g038.jpg" alt="Designer Shingles in Midnight Black - Holyoke, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Holyoke, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g039.jpg"><img src="/start/resources/malarkey/img/gallery/g039.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g040.jpg"><img src="/start/resources/malarkey/img/gallery/g040.jpg" alt="Designer Shingles in Natural Wood - Parker, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - Parker, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g041.jpg"><img src="/start/resources/malarkey/img/gallery/g041.jpg" alt="Low-Slope Commercial Roofing" loading="lazy"></a>
+<div class="galcap">Low-Slope Commercial Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g042.jpg"><img src="/start/resources/malarkey/img/gallery/g042.jpg" alt="Designer Shingles in Heather - York, Nebraska" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Heather - York, Nebraska</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g043.jpg"><img src="/start/resources/malarkey/img/gallery/g043.jpg" alt="Architectural Shingles in Storm Grey - Portland, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Storm Grey - Portland, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g044.jpg"><img src="/start/resources/malarkey/img/gallery/g044.jpg" alt="Architectural Shingles in Silverwood - Little Rock, Arkansas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - Little Rock, Arkansas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g045.jpg"><img src="/start/resources/malarkey/img/gallery/g045.jpg" alt="Designer Shingles in Midnight Black - Portland, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Portland, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g046.jpg"><img src="/start/resources/malarkey/img/gallery/g046.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g047.jpg"><img src="/start/resources/malarkey/img/gallery/g047.jpg" alt="Architectural Shingles in Black Oak" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g048.jpg"><img src="/start/resources/malarkey/img/gallery/g048.jpg" alt="Designer Shingles in Midnight Black - Billings, Montana" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Billings, Montana</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g049.jpg"><img src="/start/resources/malarkey/img/gallery/g049.jpg" alt="Architectural Shingles in Midnight Black - Denver, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Denver, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g050.jpg"><img src="/start/resources/malarkey/img/gallery/g050.jpg" alt="Designer Shingles in Natural Wood - Aurora, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - Aurora, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g051.jpg"><img src="/start/resources/malarkey/img/gallery/g051.jpg" alt="Architectural Shingles in Sienna Blend - Highlands Ranch, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Sienna Blend - Highlands Ranch, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g052.jpg"><img src="/start/resources/malarkey/img/gallery/g052.jpg" alt="Architectural Shingles in Midnight Black" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g053.jpg"><img src="/start/resources/malarkey/img/gallery/g053.jpg" alt="Designer Shingles in Midnight Black - Marion, Iowa" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Marion, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g054.jpg"><img src="/start/resources/malarkey/img/gallery/g054.jpg" alt="Architectural Shingles in Midnight Black - Portland, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Portland, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g055.jpg"><img src="/start/resources/malarkey/img/gallery/g055.jpg" alt="Designer Shingles in Heather - Beaverton, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Heather - Beaverton, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g056.jpg"><img src="/start/resources/malarkey/img/gallery/g056.jpg" alt="Architectural Shingles in Midnight Black - Vancouver, Washington" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Vancouver, Washington</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g057.jpg"><img src="/start/resources/malarkey/img/gallery/g057.jpg" alt="Designer Shingles in Natural Wood - North Liberty, Iowa" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - North Liberty, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g058.jpg"><img src="/start/resources/malarkey/img/gallery/g058.jpg" alt="Designer Shingles in Weathered Wood - West Linn, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Weathered Wood - West Linn, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g059.jpg"><img src="/start/resources/malarkey/img/gallery/g059.jpg" alt="Architectural Shingles in Midnight Black - Sammamish, Washington" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Sammamish, Washington</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g060.jpg"><img src="/start/resources/malarkey/img/gallery/g060.jpg" alt="Designer Shingles in Midnight Black - Littleton, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Littleton, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g061.jpg"><img src="/start/resources/malarkey/img/gallery/g061.jpg" alt="Architectural Shingles in Black Oak - Keizer, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Keizer, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g062.jpg"><img src="/start/resources/malarkey/img/gallery/g062.jpg" alt="Architectural Shingles in Silverwood - Carlton, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - Carlton, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g063.jpg"><img src="/start/resources/malarkey/img/gallery/g063.jpg" alt="Designer Shingles in Storm Grey - Littleton, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Storm Grey - Littleton, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g064.jpg"><img src="/start/resources/malarkey/img/gallery/g064.jpg" alt="Architectural Shingles in Black Oak - Robins, Iowa" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Black Oak - Robins, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g065.jpg"><img src="/start/resources/malarkey/img/gallery/g065.jpg" alt="Architectural Shingles in Natural Wood - Bartonville, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Bartonville, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g066.jpg"><img src="/start/resources/malarkey/img/gallery/g066.jpg" alt="Architectural Shingles in Natural Wood - Bartonville, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Bartonville, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g067.jpg"><img src="/start/resources/malarkey/img/gallery/g067.jpg" alt="Architectural Shingles in Midnight Black - Beaverton, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Beaverton, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g068.jpg"><img src="/start/resources/malarkey/img/gallery/g068.jpg" alt="Architectural Shingles in Heather - Riverton, Utah" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Heather - Riverton, Utah</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g069.jpg"><img src="/start/resources/malarkey/img/gallery/g069.jpg" alt="Designer Shingles in Storm Grey - Mooresville, Indiana" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Storm Grey - Mooresville, Indiana</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g070.jpg"><img src="/start/resources/malarkey/img/gallery/g070.jpg" alt="Designer Shingles in Black Oak - Lake Oswego, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Black Oak - Lake Oswego, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g071.jpg"><img src="/start/resources/malarkey/img/gallery/g071.jpg" alt="Architectural Shingles in Natural Wood - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g072.jpg"><img src="/start/resources/malarkey/img/gallery/g072.jpg" alt="Designer Shingles in Natural Wood - Oconomowoc, Wisconsin" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - Oconomowoc, Wisconsin</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g073.jpg"><img src="/start/resources/malarkey/img/gallery/g073.jpg" alt="Designer Shingles in Black Oak - Hillsboro, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Black Oak - Hillsboro, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g074.jpg"><img src="/start/resources/malarkey/img/gallery/g074.jpg" alt="Architectural Shingles in Antique Brown - Victoria, British Columbia, Canada" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Antique Brown - Victoria, British Columbia, Canada</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g075.jpg"><img src="/start/resources/malarkey/img/gallery/g075.jpg" alt="Architectural Shingles in Silverwood - Portland, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - Portland, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g076.jpg"><img src="/start/resources/malarkey/img/gallery/g076.jpg" alt="Designer Shingles in Heather - Billings, Montana" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Heather - Billings, Montana</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g077.jpg"><img src="/start/resources/malarkey/img/gallery/g077.jpg" alt="Designer Shingles in Natural Wood - Coralville, Iowa" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - Coralville, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g078.jpg"><img src="/start/resources/malarkey/img/gallery/g078.jpg" alt="Architectural Shingles in Natural Wood - Overland Park, Kansas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Overland Park, Kansas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g079.jpg"><img src="/start/resources/malarkey/img/gallery/g079.jpg" alt="Architectural Shingles in Natural Wood - Lucas, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Lucas, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g080.jpg"><img src="/start/resources/malarkey/img/gallery/g080.jpg" alt="Architectural Shingles in Midnight Black" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g081.jpg"><img src="/start/resources/malarkey/img/gallery/g081.jpg" alt="Architectural Shingles in Weathered Wood - Iowa City, Iowa" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Iowa City, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g082.jpg"><img src="/start/resources/malarkey/img/gallery/g082.jpg" alt="Architectural Shingles in Weathered Wood - Littleton, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Littleton, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g083.jpg"><img src="/start/resources/malarkey/img/gallery/g083.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g084.jpg"><img src="/start/resources/malarkey/img/gallery/g084.jpg" alt="Architectural Shingles in Storm Grey - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Storm Grey - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g085.jpg"><img src="/start/resources/malarkey/img/gallery/g085.jpg" alt="Architectural Shingles in Sienna Blend - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Sienna Blend - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g086.jpg"><img src="/start/resources/malarkey/img/gallery/g086.jpg" alt="Architectural Shingles in Midnight Black - Denver, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Denver, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g087.jpg"><img src="/start/resources/malarkey/img/gallery/g087.jpg" alt="Designer Shingles in Natural Wood - North Liberty, Iowa" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - North Liberty, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g088.jpg"><img src="/start/resources/malarkey/img/gallery/g088.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g089.jpg"><img src="/start/resources/malarkey/img/gallery/g089.jpg" alt="Low-Slope Commercial Roofing" loading="lazy"></a>
+<div class="galcap">Low-Slope Commercial Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g090.jpg"><img src="/start/resources/malarkey/img/gallery/g090.jpg" alt="Architectural Shingles in Silverwood - Carlton, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - Carlton, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g091.jpg"><img src="/start/resources/malarkey/img/gallery/g091.jpg" alt="Architectural Shingles in Weathered Wood - West Linn, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - West Linn, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g092.jpg"><img src="/start/resources/malarkey/img/gallery/g092.jpg" alt="Designer Shingles in Midnight Black - Courtesy of Slade Roofing" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Midnight Black - Courtesy of Slade Roofing</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g093.jpg"><img src="/start/resources/malarkey/img/gallery/g093.jpg" alt="Architectural Shingles in Storm Grey - Bozeman, Montana" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Storm Grey - Bozeman, Montana</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g094.jpg"><img src="/start/resources/malarkey/img/gallery/g094.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g095.jpg"><img src="/start/resources/malarkey/img/gallery/g095.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g096.jpg"><img src="/start/resources/malarkey/img/gallery/g096.jpg" alt="Designer Shingles in Natural Wood - Fort Collins, Colorado" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Natural Wood - Fort Collins, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g097.jpg"><img src="/start/resources/malarkey/img/gallery/g097.jpg" alt="Architectural Shingles in Antique Brown - Des Moines, Iowa" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Antique Brown - Des Moines, Iowa</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g098.jpg"><img src="/start/resources/malarkey/img/gallery/g098.jpg" alt="Architectural Shingles in Storm Grey - Valley View, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Storm Grey - Valley View, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g099.jpg"><img src="/start/resources/malarkey/img/gallery/g099.jpg" alt="Architectural Shingles in Weathered Wood - Littleton, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Littleton, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g100.jpg"><img src="/start/resources/malarkey/img/gallery/g100.jpg" alt="Architectural Shingles in Weathered Wood - Littleton, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Littleton, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g101.jpg"><img src="/start/resources/malarkey/img/gallery/g101.jpg" alt="Architectural Shingles in Weathered Wood - Allen, Texas" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Allen, Texas</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g102.jpg"><img src="/start/resources/malarkey/img/gallery/g102.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g103.jpg"><img src="/start/resources/malarkey/img/gallery/g103.jpg" alt="Designer Shingles in Black Oak - Lake Oswego, Oregon" loading="lazy"></a>
+<div class="galcap">Designer Shingles in Black Oak - Lake Oswego, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g104.jpg"><img src="/start/resources/malarkey/img/gallery/g104.jpg" alt="Architectural Shingles in Silverwood - Carlton, Oregon" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Silverwood - Carlton, Oregon</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g105.jpg"><img src="/start/resources/malarkey/img/gallery/g105.jpg" alt="Malarkey Roofing Products Natural Wood Highlander NEX AR Shingle Home, Burleson, Texas." loading="lazy"></a>
+<div class="galcap">Malarkey Roofing Products Natural Wood Highlander NEX AR Shingle Home, Burleson, Texas.</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g106.jpg"><img src="/start/resources/malarkey/img/gallery/g106.jpg" alt="Malarkey Roofing Products Natural Wood Legacy Shingle Home, Frisco, Texas." loading="lazy"></a>
+<div class="galcap">Malarkey Roofing Products Natural Wood Legacy Shingle Home, Frisco, Texas.</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g107.jpg"><img src="/start/resources/malarkey/img/gallery/g107.jpg" alt="Architectural Shingles in Natural Wood - Red Feather Lakes, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Red Feather Lakes, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g108.jpg"><img src="/start/resources/malarkey/img/gallery/g108.jpg" alt="Architectural Shingles in Midnight Black - Greeley, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Midnight Black - Greeley, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g109.jpg"><img src="/start/resources/malarkey/img/gallery/g109.jpg" alt="Architectural Shingles in Weathered Wood - Greeley, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Weathered Wood - Greeley, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g110.jpg"><img src="/start/resources/malarkey/img/gallery/g110.jpg" alt="Architectural Shingles in Natural Wood - Kersey, Colorado" loading="lazy"></a>
+<div class="galcap">Architectural Shingles in Natural Wood - Kersey, Colorado</div>
+</div>
+<div class="swatch-card">
+<a class="house" href="/start/resources/malarkey/img/gallery/g111.jpg"><img src="/start/resources/malarkey/img/gallery/g111.jpg" alt="Home with a Malarkey shingle roof" loading="lazy"></a>
+
+</div>
+</div>
+<p class="note">Photos courtesy of Malarkey Roofing Products and the contractors and homeowners who shared them. Photos don't show true color - view a physical sample before choosing.</p>
+<a class="sendpdf" href="/start/resources/malarkey/Malarkey-Image-Gallery.pdf" download="Malarkey-Image-Gallery.pdf" target="_blank" rel="noopener" onclick="return sharePDF(event,this)" aria-label="Send the Malarkey image gallery PDF">Send PDF</a>
+</div>
 <div id="pane-specs" class="pane" role="tabpanel" aria-labelledby="tab-specs">
 <a class="link" href="/start/files/Malarkey-Certified-Premium-Warranty.pdf">Malarkey Warranty</a>
 <h2>Architectural Shingles Brochure</h2>
@@ -149,15 +720,18 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lb-img" alt=""><button class="lb-close" id="lb-close" aria-label="Close photo viewer">&times;</button><div class="lb-hint">Pinch, double-tap, or scroll to zoom. Drag to move.</div></div>
 <script>
 function showTab(t) {
-  document.getElementById('tab-colors').classList.toggle('active', t==='colors');
-  document.getElementById('tab-specs').classList.toggle('active', t==='specs');
-  document.getElementById('tab-colors').setAttribute('aria-selected', t==='colors');
-  document.getElementById('tab-specs').setAttribute('aria-selected', t==='specs');
-  document.getElementById('pane-colors').classList.toggle('active', t==='colors');
-  document.getElementById('pane-specs').classList.toggle('active', t==='specs');
-  if (history.replaceState) history.replaceState(null, '', t==='specs' ? '#specs' : window.location.pathname);
+  var tabs = ['colors','combos','gallery','specs'];
+  for (var i=0;i<tabs.length;i++) {
+    var on = tabs[i]===t;
+    document.getElementById('tab-'+tabs[i]).classList.toggle('active', on);
+    document.getElementById('tab-'+tabs[i]).setAttribute('aria-selected', on);
+    document.getElementById('pane-'+tabs[i]).classList.toggle('active', on);
+  }
+  if (history.replaceState) history.replaceState(null, '', t==='colors' ? window.location.pathname : '#'+t);
 }
 if (window.location.hash === '#specs') showTab('specs');
+if (window.location.hash === '#combos') showTab('combos');
+if (window.location.hash === '#gallery') showTab('gallery');
 async function sharePDF(e, a) {
   e.preventDefault();
   var url = a.href, filename = a.getAttribute('download') || 'document.pdf';
